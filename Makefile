@@ -361,7 +361,7 @@ ondewo_release: spc ## Release with credentials from devops-accounts repo
 	else \
 		clone=$$(mktemp -d); \
 		trap 'rm -rf "$$clone"' EXIT; \
-		git clone -q --depth 1 git@bitbucket.org:ondewo/$(DEVOPS_ACCOUNT_GIT).git "$$clone/$(DEVOPS_ACCOUNT_GIT)"; \
+		git clone -q --depth 1 git@ssh.bitbucket.org:ondewo/$(DEVOPS_ACCOUNT_GIT).git "$$clone/$(DEVOPS_ACCOUNT_GIT)"; \
 		accounts="$$clone/$(DEVOPS_ACCOUNT_GIT)"; \
 	fi; \
 	credentials=$$(grep -h -E '^(GITHUB_GH_TOKEN|NPM_AUTOMATION_TOKEN)=' "$$accounts/account_github.env" "$$accounts/account_npm.env"); \
